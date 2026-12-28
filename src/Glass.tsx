@@ -14,7 +14,10 @@ export function Stage({ children, over }: { children: ReactNode; over: ReactNode
   const ref = useRef<ComponentRef<typeof View>>(null);
   return (
     <Target.Provider value={ref}>
-      <BlurTargetView ref={ref} style={{ flex: 1 }}>{children}</BlurTargetView>
+      <BlurTargetView ref={ref} style={{ flex: 1 }}>
+        {/* زجاج جوه الطبقة نفسها مينفعش يعمل لها ضبابية: أندرويد بيدخل في رسم لا نهائي ويقفل التطبيق */}
+        <Target.Provider value={null}>{children}</Target.Provider>
+      </BlurTargetView>
       {over}
     </Target.Provider>
   );

@@ -45,6 +45,6 @@ tap('مسح مستند'); time.sleep(12); shot('11scan')
 print('PID',sh(f'pidof {P}'))
 def crash():
   c=adb('logcat','-b','crash','-d').decode('utf8','ignore')
-  print('\n'.join('CRASH '+x[:300] for x in c.split('\n')[:140]),flush=True)
+  print('\n'.join('CRASH '+x[:300] for x in c.split('\n')[:45]),flush=True)
 crash()
 l=sh('logcat -d'); print('\n'.join('LOG '+x[:300] for x in l.split('\n') if re.search(r'ReactNativeJS|ReactNative:|unknown:React|chromium.*(ERROR|CONSOLE)|ocr asset|am_crash|Force finishing|lowmemory|Killing',x))[-7000:])
