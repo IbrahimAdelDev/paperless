@@ -34,6 +34,7 @@ if not tap('Photo taken',part=True,tries=3):
 for n in ('Add (1)','Add','Done','Select'):
   if tap(n,part=True,tries=1): break
 time.sleep(4); shot('3reading')
+print('PID1',sh(f'pidof {P}'))
 t=time.time()
 while time.time()-t<150 and 'جارٍ قراءة' in dump(): time.sleep(2)
 print('OCR seconds',round(time.time()-t)); shot('4doc')
@@ -42,4 +43,8 @@ tap('رجوع'); tap('مشاركة'); time.sleep(10); shot('6share'); sh('input 
 tap('رجوع'); time.sleep(1); shot('7home'); tap('المجلدات'); shot('8folders'); tap('الإعدادات'); tap('داكن'); time.sleep(1); shot('9dark'); tap('المستندات'); shot('10darkhome')
 tap('مسح مستند'); time.sleep(12); shot('11scan')
 print('PID',sh(f'pidof {P}'))
-l=sh('logcat -d'); print('\n'.join('LOG '+x[:260] for x in l.split('\n') if re.search(r'FATAL|AndroidRuntime|ReactNativeJS|chromium.*(ERROR|CONSOLE)|ocr asset',x))[-9000:])
+def crash():
+  c=adb('logcat','-b','crash','-d').decode('utf8','ignore')
+  print('\n'.join('CRASH '+x[:300] for x in c.split('\n')[:140]),flush=True)
+crash()
+l=sh('logcat -d'); print('\n'.join('LOG '+x[:300] for x in l.split('\n') if re.search(r'ReactNativeJS|ReactNative:|unknown:React|chromium.*(ERROR|CONSOLE)|ocr asset|am_crash|Force finishing|lowmemory|Killing',x))[-7000:])
