@@ -43,12 +43,14 @@ const WORDS: [Kind, string[]][] = [
   ['study', ['محاضره', 'ملخص', 'مساله', 'امتحان', 'قانون', 'الفصل', 'lecture', 'chapter', 'exam', 'homework']],
   ['cert', ['شهاده', 'تشهد', 'دوره', 'تدريبيه', 'certificate', 'certify', 'awarded']],
 ];
+const STRONG = new Set(['فاتوره', 'ايصال', 'invoice', 'receipt', 'عقد', 'agreement', 'contract', 'محاضره', 'lecture', 'شهاده', 'certificate']);
 export function classify(text: string): Kind {
-  const t = norm(text);
+  const t = ` ${norm(text).replace(/[^\p{L}\p{N}]+/gu, ' ')} `;
   let best: Kind = 'other';
   let top = 1;
   for (const [k, list] of WORDS) {
-    const n = list.reduce((s, w) => s + (t.includes(w) ? 1 : 0), 0);
+    // الكلمة اللي بتسمّي المستند نفسه (إيصال، عقد، شهادة) كفاية لوحدها، والباقي محتاج كلمتين
+    const n = list.reduce((s, w) => s + ([' ', ' ال', ' و', ' ب'].some((p) => t.includes(p + w)) ? (STRONG.has(w) ? 2 : 1) : 0), 0);
     if (n > top) { top = n; best = k; }
   }
   return best;
