@@ -4,10 +4,12 @@
 
 ## البناء على GitHub
 
-كل push على `main` بيبني النسختين لوحده. من تبويب **Actions**:
+كل push على `main` بيبني النسختين ويحطهم في صفحة [Releases](https://github.com/IbrahimAdelDev/paperless/releases/latest):
 
-- **Build Android APK:** نزّل **Paperless-APK** من آخر الصفحة، فك الضغط، وثبّت `Paperless.apk`.
-- **Build iPhone IPA:** نزّل **Paperless-iPhone-unsigned**، وجواه `Paperless-unsigned.ipa`.
+- `Paperless.apk` للأندرويد: نزّله على الموبايل وثبّته.
+- `Paperless-unsigned.ipa` للآيفون: محتاج توقيع الأول.
+
+لنسخة جديدة منفصلة، غيّر `version` في `app.json` قبل الـpush.
 
 الـAPK موقّع بمفتاح تجريبي، والنشر على Google Play محتاج مفتاح خاص بيك وملف AAB.
 الـIPA غير موقّع، فمش هيتثبت على آيفون غير بعد توقيعه بحساب Apple، والنشر على App Store محتاج حساب Apple Developer مدفوع.

@@ -1,0 +1,3 @@
+# محرك قراءة النص (Tesseract) ملف مولّد، مش من كود التطبيق
+assets/ocr/ocr.html linguist-vendored linguist-generated -diff
+scripts/ocr-page.js linguist-vendored

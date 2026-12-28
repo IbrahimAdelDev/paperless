@@ -3,6 +3,8 @@ on:
   push:
     branches: [main, master]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -32,3 +34,11 @@ jobs:
         with:
           name: Paperless-APK
           path: Paperless.apk
+      - name: Publish to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$(node -p "require('./app.json').expo.version")"
+          # النسختين بيتبنوا مع بعض، فاللي يخلص الأول بيعمل الـRelease والتاني بيضيف عليه
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "Paperless $TAG" --notes-file .github/release-notes.md || sleep 5
+          gh release upload "$TAG" Paperless.apk --clobber
