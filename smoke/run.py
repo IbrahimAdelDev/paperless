@@ -41,7 +41,10 @@ print('OCR seconds',round(time.time()-t)); shot('4doc')
 tap('النص'); time.sleep(2); shot('5text'); print('TEXT',[n[0] for n in nodes(dump()) if len(n[0])>40],flush=True)
 tap('رجوع'); tap('مشاركة'); time.sleep(10); shot('6share'); sh('input keyevent 4'); time.sleep(2)
 tap('رجوع'); time.sleep(1); shot('7home'); tap('المجلدات'); shot('8folders'); tap('الإعدادات'); tap('داكن'); time.sleep(1); shot('9dark'); tap('المستندات'); shot('10darkhome')
-tap('مسح مستند'); time.sleep(12); shot('11scan')
+tap('مسح مستند'); time.sleep(25); shot('11scan'); print('TOP',re.findall(r'(?:topResumedActivity|ResumedActivity).*',sh('dumpsys activity activities'))[:2],flush=True)
+for n in ('While using the app','ALLOW'):
+  if tap(n,tries=1): break
+time.sleep(10); shot('12scan2')
 print('PID',sh(f'pidof {P}'))
 def crash():
   c=adb('logcat','-b','crash','-d').decode('utf8','ignore')
