@@ -74,6 +74,14 @@
         {
           "cameraPermission": "يحتاج Paperless الكاميرا لمسح المستندات."
         }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "-keep class * implements com.google.firebase.components.ComponentRegistrar { *; }\n-keep class com.google.firebase.components.** { *; }\n-keep class com.google.mlkit.** { *; }\n-keep class com.google.android.gms.internal.mlkit_** { *; }\n-keep class com.google.android.gms.mlkit.** { *; }"
+          }
+        }
       ]
     ]
   }
